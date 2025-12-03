@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Superstore Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Superstore Sales Analysis</h1>
+
+        <form method="POST">
+
+            <label>Category</label><br>
+            <select name="category">
+                <option>All</option>
+                {% for c in categories %}
+                    <option value="{{c}}" {% if selected_category == c %}selected{% endif %}>{{c}}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Sub-Category</label><br>
+            <select name="subcategory">
+                <option>All</option>
+                {% for s in subcategories %}
+                    <option value="{{s}}" {% if selected_subcategory == s %}selected{% endif %}>{{s}}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Region</label><br>
+            <select name="region">
+                <option>All</option>
+                {% for r in regions %}
+                    <option value="{{r}}" {% if selected_region == r %}selected{% endif %}>{{r}}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Segment</label><br>
+            <select name="segment">
+                <option>All</option>
+                {% for s in segments %}
+                    <option value="{{s}}" {% if selected_segment == s %}selected{% endif %}>{{s}}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <label>Query</label><br>
+            <select name="query">
+                {% for q in queries %}
+                    <option value="{{q}}" {% if selected_query == q %}selected{% endif %}>{{q}}</option>
+                {% endfor %}
+            </select><br><br>
+
+            <button type="submit">Run Analysis</button>
+        </form>
+
+        <h2>Results</h2>
+        {{ result_html|safe }}
+
+        <h2>AI Recommendations</h2>
+        <ul>
+            {% for r in recommendations %}
+                <li>{{ r }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+</body>
+</html>

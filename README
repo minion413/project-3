@@ -1,0 +1,62 @@
+# Superstore Sales Analysis App with LLM-Powered Recommendations
+
+## Overview
+This project expands on the previous Flask and Pandas dashboard by adding an LLM component to generate business recommendations from filtered sales data. After a user runs a query, the app creates a text summary and sends it to Google's Gemini API using the official SDK. The model returns a few recommendations aimed at improving sales or profits.
+
+## Features
+- Filter options for Category, Sub-Category, Region, and Segment
+- Query options:
+  - Total Sales and Profit
+  - Average Discount
+  - Top 5 Products
+- Displays results in a table or list
+- Sends a summary of results to the Gemini API and shows the recommendations
+- Uses a .env file for the API key
+- Basic error handling for key or API failures
+
+## Setup Instructions
+
+### 1. Install Packages
+```bash
+pip install flask pandas python-dotenv google-genai
+```
+
+### 2. Add the Dataset
+Place the file in:
+```
+data/superstore_sales.csv
+```
+
+### 3. Add Your API Key
+Create a `.env` file with:
+```
+GEMINI_API_KEY=your_key_here
+```
+You can get a free key at:
+https://ai.google.dev/
+
+### 4. Run the App
+```bash
+python app.py
+```
+Then open:
+```
+http://127.0.0.1:5000
+```
+
+## How the App Works
+1. The user selects filters and a query.
+2. The app filters the dataset using Pandas and calculates the results.
+3. A text summary is created from the output.
+4. The summary is sent to the Gemini API through the official SDK.
+5. The model returns a few recommendations, which are shown under the results.
+
+## Code Overview
+- Query logic is handled inside `run_query(...)`.
+- LLM call is handled inside `get_recommendations(...)`.
+- The SDK loads the API key automatically from the `.env` file.
+
+## Common Issues
+- A 404 error usually means the wrong model name. `gemini-2.5-flash` is the correct one.
+- Import errors often come from mixing different Python environments.
+- If the API key is not found, confirm that the `.env` file exists and contains the correct variable name.
